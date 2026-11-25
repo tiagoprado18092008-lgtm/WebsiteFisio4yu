@@ -373,6 +373,45 @@ const items: MediaItem[] = [
     brief: "Fisioterapeuta com a sonda do ecógrafo, ecrã visível (substitui a sala de avaliação em service-eco).",
   },
   {
+    id: "recovery-ice-person",
+    type: "image",
+    src: "/media/tratamentos/banheira-gelo.webp",
+    ratio: "4/5",
+    alt: { pt: "Utente dentro da banheira de gelo, com o polegar para cima, sob a luz azul", en: "A client in the ice bath giving a thumbs up, under blue lighting" },
+    brief: "Banheira de gelo com uma pessoa (página Recovery).",
+    position: "35% 45%",
+  },
+  {
+    // Topo da página Recovery: utente com as botas de pressoterapia (IMG_7596), a pedido do utilizador (25/11/2026)
+    id: "recovery-hero",
+    type: "image",
+    src: "/media/clientes/pressoterapia.webp",
+    ratio: "4/5",
+    alt: { pt: "Utente a descansar na marquesa com as botas de pressoterapia", en: "Patient resting on a couch in compression therapy boots" },
+    brief: "Topo da página Recovery.",
+    position: "50% 50%",
+  },
+  {
+    // Segunda foto do painel das sessões: o Mário a massajar as pernas de um atleta (IMG_7622)
+    id: "recovery-panel",
+    type: "image",
+    src: photo.treatmentRoom,
+    ratio: "3/4",
+    alt: { pt: "Mário Barroso a fazer massagem às pernas de um atleta deitado na marquesa", en: "Mário Barroso massaging the legs of an athlete lying on the couch" },
+    brief: "Painel das sessões Recovery.",
+    position: "45% 55%",
+  },
+  {
+    // Cartão da massagem desportiva: as mãos do Mário na coxa do utente (IMG_7612)
+    id: "recovery-massage",
+    type: "image",
+    src: photo.manualTherapy,
+    ratio: "4/5",
+    alt: { pt: "Massagem desportiva na coxa de um utente", en: "Sports massage on a patient's thigh" },
+    brief: "Massagem desportiva (página Recovery).",
+    position: "50% 82%",
+  },
+  {
     id: "recovery-sauna",
     type: "image",
     src: null,

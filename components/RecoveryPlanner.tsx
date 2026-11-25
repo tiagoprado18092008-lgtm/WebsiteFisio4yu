@@ -5,7 +5,7 @@ import { Check, Minus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { WhatsAppButton } from "./Buttons";
 
-type Plan = { name: string; parts: string[]; message: string };
+type Plan = { name: string; parts: string[]; message: string; formats?: string };
 type Part = { key: string; title: string; text: string };
 
 const ease = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
@@ -64,6 +64,9 @@ export function RecoveryPlanner({ plans, parts, plansTitle, partsTitle, labels, 
                     {on && <Check className="size-3.5" strokeWidth={3} />}
                   </span>
                 </span>
+                {pl.formats && (
+                  <span className={cn("mt-2 block text-[13px] leading-snug sm:text-[14px]", on ? "text-muted" : "text-white/75")}>{pl.formats}</span>
+                )}
                 {/* Em telemóvel, só o nome: o que entra em cada sessão já se vê em «O que pode incluir», logo abaixo */}
                 <span className={cn("mt-5 hidden border-t pt-5 sm:block", on ? "border-line" : "border-white/15")}>
                   <span className="block space-y-2 sm:space-y-2.5">
@@ -87,7 +90,7 @@ export function RecoveryPlanner({ plans, parts, plansTitle, partsTitle, labels, 
           {fill(labels.summary)}
         </p>
       </div>
-      <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {parts.map((p) => {
           const inPlan = plan.parts.includes(p.key);
           return (

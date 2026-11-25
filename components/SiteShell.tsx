@@ -37,6 +37,7 @@ export function SiteShell({ locale, page, waMessage, children }: { locale: Local
                   href: href(locale, `service:${k}`),
                   photo: { src: media[menuPhoto[k]].src, position: media[menuPhoto[k]].position },
                 })),
+                { label: t.recovery.name, href: href(locale, "recovery"), photo: { src: media["recovery-hero"].src, position: media["recovery-hero"].position } },
               ],
             },
             consultations: {

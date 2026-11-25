@@ -11,6 +11,7 @@ export type PageKey =
   | "home"
   | "services"
   | `service:${ServiceKey}`
+  | "recovery"
   | "consultations"
   | `consult:${ConsultKey}`
   | "about"
@@ -25,6 +26,7 @@ const slugs: Record<Locale, Record<PageKey, string>> = {
     services: "servicos",
     "service:msk": "servicos/fisioterapia-musculoesqueletica",
     "service:dermato": "servicos/fisioterapia-dermatofuncional",
+    recovery: "servicos/recovery",
     consultations: "consultas",
     "consult:training": "consultas/treino-personalizado",
     "consult:psychology": "consultas/psicologia",
@@ -41,6 +43,7 @@ const slugs: Record<Locale, Record<PageKey, string>> = {
     services: "services",
     "service:msk": "services/musculoskeletal-physiotherapy",
     "service:dermato": "services/dermatofunctional-physiotherapy",
+    recovery: "services/recovery",
     consultations: "consultations",
     "consult:training": "consultations/personal-training",
     "consult:psychology": "consultations/psychology",

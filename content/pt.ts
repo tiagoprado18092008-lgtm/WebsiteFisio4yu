@@ -26,31 +26,32 @@ export type ServiceChapter = {
 
 /**
  * Tratamentos de uma página de serviço em três blocos (components/TreatmentBlocks.tsx):
- * técnicas (foto fixa + lista com filetes) → sessões Recovery (painel teal com os planos) → desempenho desportivo (dois cartões com foto).
+ * técnicas (foto fixa + lista com filetes) → desempenho desportivo (dois cartões com foto). O Recovery tem página própria.
  * `nav`: nome curto no índice do topo da página.
  */
+export type RecoverySession = {
+  id: string; nav: string; title: string; text: string; mediaId: string; secondMediaId: string;
+  /** Vídeo (id em content/media.ts) no lugar da primeira foto: capa com play, abre com som. */
+  video?: string;
+  plansTitle: string;
+  /** `parts`: as chaves de `parts` incluídas no plano, pela ordem da sessão. */
+  plans: { name: string; parts: string[]; formats?: string }[];
+  partsTitle: string;
+  parts: { key: string; title: string; text: string }[];
+  benefitsTitle: string;
+  benefits: string[];
+  waTopic: string;
+  cta: string;
+  /** Seletor das sessões (components/RecoveryPlanner.tsx): `{p}` é a sessão escolhida, `{n}` quantas técnicas tem e `{t}` o total. */
+  planner: { cta: string; summary: string; included: string; excluded: string };
+};
+
 export type TreatmentBlocks = {
   techniques: {
     id: string; nav: string; title: string; intro: string; mediaId: string;
     usesLabel: string;
     items: { id: string; name: string; full?: string; text: string; uses: string[]; mediaId?: string }[];
     note: string;
-  };
-  recovery: {
-    id: string; nav: string; title: string; text: string; mediaId: string; secondMediaId: string;
-    /** Vídeo (id em content/media.ts) no lugar da primeira foto: capa com play, abre com som. */
-    video?: string;
-    plansTitle: string;
-    /** `parts`: as chaves de `parts` incluídas no plano, pela ordem da sessão. */
-    plans: { name: string; parts: string[] }[];
-    partsTitle: string;
-    parts: { key: string; title: string; text: string }[];
-    benefitsTitle: string;
-    benefits: string[];
-    waTopic: string;
-    cta: string;
-    /** Seletor das sessões (components/RecoveryPlanner.tsx): `{p}` é a sessão escolhida, `{n}` quantas técnicas tem e `{t}` o total. */
-    planner: { cta: string; summary: string; included: string; excluded: string };
   };
   sport: {
     /** Fora do site enquanto não houver fotos que mostrem de facto a avaliação isocinética e o treino de prevenção. */
@@ -325,9 +326,9 @@ export const pt = {
     },
     hub: {
       title: "Tratamento e reabilitação no mesmo espaço",
-      text: "A fisioterapia musculoesquelética inclui ecografia, ginásio de reabilitação, banheira de gelo e sauna. A fisioterapia dermatofuncional é dedicada ao pós-parto e à diástase abdominal.",
+      text: "A fisioterapia musculoesquelética inclui ecografia e ginásio de reabilitação; o Recovery junta banheira de gelo, pressoterapia e sauna. A fisioterapia dermatofuncional é dedicada ao pós-parto e à diástase abdominal.",
       cta: "Conhecer os serviços",
-      items: { eco: "Ecografia", gym: "Ginásio de reabilitação", ice: "Banheira de gelo e sauna", postnatal: "Pós-parto e diástase" },
+      items: { eco: "Ecografia", gym: "Ginásio de reabilitação", ice: "Sessão Recovery", postnatal: "Pós-parto e diástase" },
     },
     booking: {
       title: "Contactos",
@@ -613,7 +614,7 @@ export const pt = {
       facts: [
         { icon: "scan", text: "Ecografia na avaliação" },
         { icon: "dumbbell", text: "Ginásio de reabilitação com 100 m²" },
-        { icon: "snowflake", text: "Banheira de gelo e sauna" },
+        { icon: "target", text: "Técnicas ecoguiadas" },
         { icon: "clock", text: "Mário Barroso, 16 anos de experiência" },
       ],
       specialist: "team-mario",
@@ -687,40 +688,6 @@ export const pt = {
             { icon: "shield", title: "Prevenção de lesões", text: "Trabalho de força e controlo motor para reduzir o risco de nova lesão." },
           ],
         },
-        {
-          id: "recuperacao",
-          nav: "Gelo e sauna",
-          summary: "Recuperação entre treinos e competições",
-          eyebrow: "Recuperação",
-          title: "Crioterapia (banheira de gelo) e sauna",
-          // [[validar com o Mário: texto da crioterapia, sessão e indicações]]
-          text: "A crioterapia por imersão consiste em mergulhar o corpo em água fria durante um período controlado. Na Fisio4you é feita na banheira de gelo da clínica, integrada no plano de recuperação de quem treina com regularidade, e a utilização é sempre orientada pela equipa.",
-          mediaId: "service-recovery",
-          points: [
-            { title: "Sauna", text: "Exposição ao calor, usada para relaxamento muscular." },
-            { title: "Pressoterapia", text: "Botas que comprimem e aliviam as pernas por ciclos, usadas para recuperar depois do esforço." },
-          ],
-          itemsTitle: "Contraindicações gerais",
-          items: [
-            { title: "Contraindicações gerais", text: "Problemas cardiovasculares, tensão arterial não controlada, gravidez, alterações de sensibilidade ou circulação, entre outras." },
-          ],
-          video: "video-circuito",
-          panel: {
-            moreText: "É usada sobretudo depois de treinos exigentes e de competições. Os estudos apontam para menos dor muscular e menor sensação de fadiga nos dias seguintes ao esforço, mas o efeito varia de pessoa para pessoa e não substitui o tratamento nem o descanso.",
-            secondMediaId: "strip-pressotherapy",
-            sessionTitle: "Como decorre uma sessão",
-            session: [
-              { title: "Antes", text: "Confirmamos se é adequada ao seu caso e escolhemos o momento de acordo com o treino e a fase da recuperação." },
-              { title: "Durante", text: "Imersão em água fria, com tempo controlado e orientação da equipa. [[temperatura e duração da imersão: confirmar com o Mário]]" },
-              { title: "Depois", text: "O corpo volta a aquecer de forma gradual, com indicações para os treinos seguintes." },
-            ],
-            indicatedTitle: "Quando pode ser indicada",
-            indicated: ["Depois de treinos intensos e de competições", "Entre jogos ou provas próximas", "Em períodos de carga de treino elevada"],
-            alsoTitle: "Também na área de recuperação",
-            waTopic: "crioterapia",
-            cta: "Perguntar pela crioterapia",
-          },
-        },
       ],
       how: {
         title: "Como decorre o tratamento",
@@ -751,14 +718,14 @@ export const pt = {
             line: "Por fim, autonomia.",
             text: "Plano de exercícios para manter a evolução e reduzir o risco de recidiva.",
             details: ["Critérios definidos para o regresso ao treino e à competição", "Exercícios para continuar em casa ou integrar no treino"],
-            uses: ["ginasio", "recuperacao"],
+            uses: ["ginasio"],
           },
         ],
       },
       distinct: {
         title: "Quem acompanha o tratamento",
         text: "A fisioterapia musculoesquelética é a área de Mário Barroso, fisioterapeuta com 16 anos de experiência no tratamento de lesões e na reabilitação desportiva.",
-        points: ["Ecografia na avaliação e no acompanhamento", "Ginásio de reabilitação com 100 m²", "Banheira de gelo e sauna"],
+        points: ["Ecografia na avaliação e no acompanhamento", "Ginásio de reabilitação com 100 m²", "Técnicas ecoguiadas"],
       },
       duration: {
         title: "Duração e frequência",
@@ -807,34 +774,6 @@ export const pt = {
               },
             ],
             note: "As técnicas são realizadas por profissionais habilitados e adaptadas à condição clínica de cada pessoa. A indicação é confirmada na avaliação.",
-          },
-          recovery: {
-            id: "recovery", nav: "Sessão Recovery",
-            title: "Sessão Recovery",
-            text: "Tão importante como treinar é deixar o corpo recuperar. A Sessão Recovery junta técnicas de recuperação num momento dedicado ao descanso, para aliviar a fadiga e preparar o corpo para o próximo treino.",
-            mediaId: "service-recovery",
-            // Vídeo do circuito de recuperação no lugar da foto da banheira (pedido do utilizador, 09/11)
-            video: "video-circuito",
-            secondMediaId: "strip-pressotherapy",
-            plansTitle: "Escolha a sessão",
-            plans: [
-              { name: "Recovery Start", parts: ["botas", "gelo"] },
-              { name: "Recovery Active", parts: ["botas", "massagem"] },
-              { name: "Recovery Plus", parts: ["massagem", "botas", "gelo"] },
-              { name: "Recovery Elite", parts: ["ativa", "botas", "gelo", "massagem"] },
-            ],
-            partsTitle: "O que pode incluir",
-            parts: [
-              { key: "botas", title: "Botas de compressão", text: "Compressão pneumática sequencial que ajuda a circulação e deixa as pernas mais leves." },
-              { key: "gelo", title: "Banheira de gelo", text: "Imersão em água fria que pode reduzir temporariamente a dor muscular e a fadiga." },
-              { key: "massagem", title: "Massagem desportiva", text: "Alivia a tensão muscular, melhora a mobilidade e prepara o músculo para o esforço." },
-              { key: "ativa", title: "Recuperação ativa", text: "Exercício leve, bicicleta ou mobilidade para estimular a circulação e aliviar a rigidez." },
-            ],
-            benefitsTitle: "Benefícios",
-            benefits: ["Menos fadiga muscular", "Menos tensão muscular", "Melhor circulação", "Recuperação pós-treino", "Relaxamento físico e mental", "Preparação para novos desafios"],
-            waTopic: "Sessão Recovery",
-            cta: "Marcar uma Sessão Recovery",
-            planner: { cta: "Marcar a {p}", summary: "{n} de {t} incluídas na {p}", included: "incluída", excluded: "não incluída nesta sessão" },
           },
           // Escondida a 10/11/2026: as fotos (atletas, ginásio vazio) não mostram estes serviços. Volta com fotos próprias.
           sport: {
@@ -1381,6 +1320,74 @@ export const pt = {
 
   // Consultas: páginas só de texto (a pedido do cliente, ref. estrutura AlfraClinic), sem fotos, nomes de profissionais,
   // preços nem técnicas específicas por confirmar.
+  recovery: {
+    // Página própria (25/11/2026, pedido do cliente): saiu da musculoesquelética e passou a ser a terceira área da Fisioterapia
+    name: "Recovery",
+    meta: {
+      title: "Recovery em Portimão: banheira de gelo, pressoterapia e sauna | Fisio4you",
+      description: "Sessões Recovery em Portimão: banheira de gelo, botas de compressão, massagem desportiva, recuperação ativa e sauna, para recuperar entre treinos e competições.",
+    },
+    lead: "Sessões de recuperação para quem treina com regularidade: banheira de gelo, botas de compressão, massagem desportiva, recuperação ativa e sauna, no mesmo espaço e sempre com orientação da equipa.",
+    heroMediaId: "recovery-hero",
+    facts: ["Banheira de gelo", "Botas de compressão", "Massagem desportiva", "Sauna"],
+    session: <RecoverySession>{
+      id: "sessoes", nav: "Sessão Recovery",
+      title: "Sessão Recovery",
+      text: "Tão importante como treinar é deixar o corpo recuperar. A Sessão Recovery junta técnicas de recuperação num momento dedicado ao descanso, para aliviar a fadiga e preparar o corpo para o próximo treino.",
+      mediaId: "service-recovery",
+      // Vídeo do circuito de recuperação no lugar da foto da banheira (pedido do utilizador, 09/11)
+      video: "video-circuito",
+      secondMediaId: "recovery-panel",
+      plansTitle: "Escolha a sessão",
+      plans: [
+        { name: "Recovery Start", parts: ["botas", "gelo"] },
+        { name: "Recovery Active", parts: ["botas", "massagem"] },
+        { name: "Recovery Plus", parts: ["massagem", "botas", "gelo"] },
+        { name: "Recovery Elite", parts: ["ativa", "botas", "gelo", "massagem", "sauna"], formats: "Individual ou no Max, com três pessoas" }, // [[confirmar com o Mário: a sauna entra só na Elite?]]
+      ],
+      partsTitle: "O que pode incluir",
+      parts: [
+        { key: "botas", title: "Botas de compressão", text: "Compressão pneumática sequencial que ajuda a circulação e deixa as pernas mais leves." },
+        { key: "gelo", title: "Banheira de gelo", text: "Imersão em água fria que pode reduzir temporariamente a dor muscular e a fadiga." },
+        { key: "massagem", title: "Massagem desportiva", text: "Alivia a tensão muscular, melhora a mobilidade e prepara o músculo para o esforço." },
+        { key: "ativa", title: "Recuperação ativa", text: "Exercício leve, bicicleta ou mobilidade para estimular a circulação e aliviar a rigidez." },
+        { key: "sauna", title: "Sauna", text: "Exposição ao calor que ajuda a relaxar a musculatura depois do esforço." },
+      ],
+      benefitsTitle: "Benefícios",
+      benefits: ["Menos fadiga muscular", "Menos tensão muscular", "Melhor circulação", "Recuperação pós-treino", "Relaxamento físico e mental", "Preparação para novos desafios"],
+      waTopic: "Sessão Recovery",
+      cta: "Marcar uma Sessão Recovery",
+      planner: { cta: "Marcar a {p}", summary: "{n} de {t} incluídas na {p}", included: "incluída", excluded: "não incluída nesta sessão" },
+    },
+    detail: {
+      title: "As técnicas, uma a uma",
+      intro: "Cada sessão combina algumas destas técnicas. A escolha depende do treino, da fase da época e de como o corpo está a responder.",
+      items: [
+        { key: "massagem", mediaId: "recovery-massage", text: "Massagem dirigida aos grupos musculares mais solicitados no treino, para aliviar a tensão e devolver mobilidade." },
+        { key: "ativa", mediaId: "strip-gym", text: "Exercício leve no ginásio, como bicicleta ou mobilidade, para manter o corpo em movimento sem acrescentar carga." },
+        { key: "botas", mediaId: "strip-pressotherapy", text: "Botas que enchem e esvaziam por ciclos, da ponta dos pés para cima. Faz-se deitado, em repouso, e deixa as pernas mais leves depois do esforço." },
+        { key: "gelo", mediaId: "service-recovery", text: "Imersão do corpo em água fria durante um período controlado. É usada sobretudo depois de treinos exigentes e de competições; os estudos apontam para menos dor muscular e menor sensação de fadiga nos dias seguintes, mas o efeito varia de pessoa para pessoa. [[temperatura e duração da imersão: confirmar com o Mário]]" },
+        { key: "sauna", text: "Exposição ao calor num ambiente controlado, usada para relaxar a musculatura e como momento de descanso no fim da sessão." },
+      ],
+    },
+    how: {
+      title: "Como decorre uma sessão",
+      steps: [
+        { title: "Antes", text: "Confirmamos se a sessão é adequada ao seu caso e escolhemos o momento de acordo com o treino e a fase da época." },
+        { title: "Durante", text: "As técnicas da sessão escolhida, pela ordem indicada e com tempos controlados, sempre com orientação da equipa." },
+        { title: "Depois", text: "O corpo volta ao normal de forma gradual, com indicações para os treinos seguintes." },
+      ],
+    },
+    forWho: {
+      title: "Quando faz sentido",
+      items: ["Depois de treinos intensos e de competições", "Entre jogos ou provas próximas", "Em períodos de carga de treino elevada", "Para equipas e grupos de treino, no formato Max"],
+    },
+    safety: {
+      title: "Antes de marcar",
+      text: "O frio e o calor não são indicados para todas as pessoas. Problemas cardiovasculares, tensão arterial não controlada, gravidez e alterações de sensibilidade ou de circulação, entre outras situações, devem ser referidos antes da sessão.",
+    },
+  },
+
   consultations: {
     title: "Consultas",
     sub: "Treino Personalizado, Psicologia, Fisiatria e Osteopatia. Conheça o que trata cada consulta e escolha a que procura.",

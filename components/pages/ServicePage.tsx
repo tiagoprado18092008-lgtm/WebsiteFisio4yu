@@ -86,7 +86,7 @@ export function ServicePage({ locale, service }: { locale: Locale; service: Serv
     ...(care
       ? [{ href: "#tratamentos", label: care.nav }, ...(p.gallery ? [{ href: "#galeria", label: p.gallery.nav }] : [])]
       : tr
-        ? [tr.techniques, tr.recovery, ...(tr.sport.hidden ? [] : [tr.sport])].map((b) => ({ href: `#${b.id}`, label: b.nav }))
+        ? [tr.techniques, ...(tr.sport.hidden ? [] : [tr.sport])].map((b) => ({ href: `#${b.id}`, label: b.nav }))
         : chapters.map((c) => ({ href: `#${c.id}`, label: c.nav }))),
     { href: "#como-funciona", label: sp.howNav },
     ...(specialist ? [{ href: "#fisioterapeuta", label: specialist.name.split(" ")[0] }] : []),
@@ -317,7 +317,7 @@ export function ServicePage({ locale, service }: { locale: Locale; service: Serv
 
       {/* Os capítulos do serviço: foto e texto, com os lados a alternar; o capítulo com `panel` (a crioterapia) vai num painel teal */}
       {/* Musculoesquelética: os tratamentos enviados pelo cliente, em três blocos, no lugar dos capítulos */}
-      {tr && <TreatmentBlocks data={tr} locale={locale} waLocation={`servico-${service}-recovery`} />}
+      {tr && <TreatmentBlocks data={tr} locale={locale} />}
 
       {/* Dermatofuncional: os tratamentos enviados pelo cliente, em blocos, com o esquema da diástase a seguir ao pós-parto */}
       {/* Dermatofuncional: os tratamentos enviados pelo cliente, num guia interativo (índice e painel, como o tratamento

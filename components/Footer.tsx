@@ -114,6 +114,11 @@ export function Footer({ locale }: { locale: Locale }) {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href={href(locale, "recovery")} className={link}>
+                  {t.recovery.name}
+                </Link>
+              </li>
             </ul>
             <h2 className={`${h} mt-5`}>
               <Link href={href(locale, "consultations")} className="transition-colors hover:text-teal-dark">

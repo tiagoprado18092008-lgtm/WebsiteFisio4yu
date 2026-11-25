@@ -58,6 +58,17 @@ export function ServicesPage({ locale }: { locale: Locale }) {
               }
             />
           ))}
+          <ServiceRow
+            locale={locale}
+            reverse={serviceKeys.length % 2 === 1}
+            mediaId={t.recovery.heroMediaId}
+            title={t.recovery.name}
+            text={t.recovery.lead}
+            href={href(locale, "recovery")}
+            cta={t.common.learnMore}
+            includesLabel={t.home.featured.includesLabel}
+            includes={t.recovery.session.plans.map((pl) => ({ label: pl.name, text: pl.parts.map((k) => t.recovery.session.parts.find((p) => p.key === k)?.title ?? k).join(", "), href: href(locale, "recovery", t.recovery.session.id) }))}
+          />
         </div>
       </Section>
       <CtaTriad locale={locale} waMessage={wa.general()} />

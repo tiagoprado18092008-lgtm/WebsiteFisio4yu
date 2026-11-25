@@ -5,6 +5,7 @@ import { waMessages } from "@/lib/whatsapp";
 import { SiteShell } from "./SiteShell";
 import { ConsultationPage, ConsultationsPage } from "./pages/ConsultationPages";
 import { HomePage } from "./pages/HomePage";
+import { RecoveryPage } from "./pages/RecoveryPage";
 import { ServicePage } from "./pages/ServicePage";
 import { AboutPage, ContactPage, LegalPage, ServicesPage } from "./pages/OtherPages";
 
@@ -24,6 +25,9 @@ export function RenderPage({ locale, slug }: { locale: Locale; slug?: string[] }
     const key = page.slice(8) as ConsultKey;
     waMessage = wa.service(t.consultations.items[key].name);
     body = <ConsultationPage locale={locale} consult={key} />;
+  } else if (page === "recovery") {
+    waMessage = wa.service(t.recovery.session.waTopic);
+    body = <RecoveryPage locale={locale} />;
   } else if (page === "consultations") body = <ConsultationsPage locale={locale} />;
   else if (page === "home") body = <HomePage locale={locale} />;
   else if (page === "services") body = <ServicesPage locale={locale} />;

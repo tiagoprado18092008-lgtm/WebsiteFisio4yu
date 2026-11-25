@@ -38,7 +38,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const hubItems: { icon: PictogramName; label: string; href: string }[] = [
     { icon: "eco", label: h.hub.items.eco, href: href(locale, "service:msk") },
     { icon: "gym", label: h.hub.items.gym, href: href(locale, "service:msk", "ginasio") },
-    { icon: "ice", label: h.hub.items.ice, href: href(locale, "service:msk", "recuperacao") },
+    { icon: "ice", label: h.hub.items.ice, href: href(locale, "recovery") },
     { icon: "postnatal", label: h.hub.items.postnatal, href: href(locale, "service:dermato") },
   ];
   return (
