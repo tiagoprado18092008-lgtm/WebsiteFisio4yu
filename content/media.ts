@@ -118,6 +118,15 @@ const items: MediaItem[] = [
     brief: "Mário com clientes/atletas na clínica (secção de avaliações da home).",
     position: "40% 30%",
   },
+  // Atletas profissionais com o Mário (secção «A confiança de quem joga…» da home). Declan Rice no ginásio (confirmado 25/11).
+  { id: "pro-maddison", type: "image", src: "/media/clientes/maddison.webp", ratio: "3/4", position: "50% 28%", brief: "Atletas profissionais (home).",
+    alt: { pt: "Mário Barroso com o futebolista James Maddison", en: "Mário Barroso with footballer James Maddison" } },
+  { id: "pro-maguire", type: "image", src: "/media/clientes/maguire.webp", ratio: "4/5", position: "50% 30%", brief: "Atletas profissionais (home).",
+    alt: { pt: "Mário Barroso com o futebolista Harry Maguire", en: "Mário Barroso with footballer Harry Maguire" } },
+  { id: "pro-gym", type: "image", src: "/media/clientes/atleta-ginasio.webp", ratio: "4/5", position: "50% 35%", brief: "Atletas profissionais (home).",
+    alt: { pt: "Mário Barroso com o futebolista Declan Rice", en: "Mário Barroso with footballer Declan Rice" } },
+  { id: "pro-portimao", type: "image", src: "/media/clientes/campeoes-portimao.webp", ratio: "3/4", position: "50% 45%", brief: "Atletas profissionais (home).",
+    alt: { pt: "Mário Barroso com a equipa do Portimonense e o troféu", en: "Mário Barroso with the Portimonense team and the trophy" } },
   {
     id: "jerseys",
     type: "image",
@@ -325,6 +334,15 @@ const items: MediaItem[] = [
     ratio: "4/5",
     alt: { pt: "Retrato de Angela Brazona", en: "Portrait of Angela Brazona" },
     brief: "Retrato da Angela.",
+    position: "50% 25%",
+  },
+  {
+    id: "team-ivan",
+    type: "image",
+    src: "/media/equipa/ivan-sebastiao-retrato.webp", // IMG_8719 (25/11/2026), pasta «Ivan Sebastião»
+    ratio: "4/5",
+    alt: { pt: "Retrato de Ivan Sebastião", en: "Portrait of Ivan Sebastião" },
+    brief: "Retrato do Ivan, osteopata.",
     position: "50% 25%",
   },
   // Faixa de fotos da home: fotos boas que não aparecem em mais nenhum sítio do site (verticais, recortadas a 3:4)

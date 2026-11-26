@@ -6,7 +6,6 @@ import { href, serviceKeys, type Locale, type ServiceKey } from "@/lib/routes";
 import { waLink, waMessages } from "@/lib/whatsapp";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/cn";
-import { Breadcrumbs } from "../PageHero";
 import { Media } from "../Media";
 import { btn, WhatsAppButton } from "../Buttons";
 import { WhatsAppIcon } from "../Icon";
@@ -211,12 +210,11 @@ export function ServicePage({ locale, service }: { locale: Locale; service: Serv
       {/* O nome em cartaz e uma frase; a foto do serviço abre larga por baixo. Com `heroBeside` (dermatofuncional), a
           foto fica inteira, sem recorte nem deriva: por baixo da frase em telemóvel e, a partir de 1024 px, numa coluna
           à direita, com o título assente no fundo da foto. Sem botões no topo: o contacto fica no header e na barra fixa. */}
-      <section className="bg-white pb-24 pt-6 md:pb-36 md:pt-10">
+      <section className="bg-white pb-24 pt-12 md:pb-36 md:pt-20">
         {!p.heroBeside ? (
           <div className="container-x">
             <div className="svc-in">
-              <Breadcrumbs crumbs={crumbs} />
-              <h1 className="t-poster mt-10 md:mt-16" style={{ "--i": 1 } as React.CSSProperties}>
+              <h1 className="t-poster" style={{ "--i": 1 } as React.CSSProperties}>
                 {s.heroTitle}
               </h1>
               <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink md:mt-12 md:text-xl" style={{ "--i": 2 } as React.CSSProperties}>
@@ -233,11 +231,8 @@ export function ServicePage({ locale, service }: { locale: Locale; service: Serv
           </div>
         ) : (
           <div className="container-x">
-           <div className="svc-in">
-             <Breadcrumbs crumbs={crumbs} />
-           </div>
            {/* Título e foto centrados um com o outro na vertical (pedido do utilizador, 16/11) */}
-           <div className="mt-10 grid gap-12 md:mt-12 md:gap-16 lg:grid-cols-12 lg:items-center lg:gap-x-12">
+           <div className="grid gap-12 md:gap-16 lg:grid-cols-12 lg:items-center lg:gap-x-12">
             <div className="svc-in flex flex-col lg:col-span-8">
               {/* O título mede-se pela coluna (cqi), para a palavra mais longa caber inteira ao lado da foto */}
               <div className="lg:[container-type:inline-size]" style={{ "--i": 1 } as React.CSSProperties}>

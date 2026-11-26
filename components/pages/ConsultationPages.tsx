@@ -7,7 +7,7 @@ import { waMessages } from "@/lib/whatsapp";
 import { WhatsAppButton } from "../Buttons";
 import { CtaTriad } from "../CtaTriad";
 import { JsonLd } from "../JsonLd";
-import { Breadcrumbs, PageHero } from "../PageHero";
+import { PageHero } from "../PageHero";
 import { RevealOnScroll } from "../RevealOnScroll";
 
 /** Cartão de uma consulta, só com texto (sem fotos, a pedido do cliente); o cartão inteiro é o link. */
@@ -80,11 +80,10 @@ export function ConsultationPage({ locale, consult }: { locale: Locale; consult:
       <JsonLd data={[serviceJsonLd(locale, c.name, c.meta.description, url), breadcrumbJsonLd(crumbs.map((i) => ({ name: i.name, url: i.href })))]} />
       <RevealOnScroll />
 
-      <section className="bg-white pb-16 pt-6 md:pb-24 md:pt-10">
+      <section className="bg-white pb-16 pt-12 md:pb-24 md:pt-20">
         <div className="container-x">
           <div className="svc-in">
-            <Breadcrumbs crumbs={crumbs} />
-            <h1 className="t-poster mt-10 md:mt-16" style={{ "--i": 1 } as React.CSSProperties}>
+            <h1 className="t-poster" style={{ "--i": 1 } as React.CSSProperties}>
               {c.name}
             </h1>
             <div style={{ "--i": 2 } as React.CSSProperties}>

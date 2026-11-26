@@ -293,9 +293,18 @@ export const en: Dict = {
       eyebrow: "Team",
       title: "Clinical team",
     },
+    pros: {
+      title: "Trusted by athletes at the highest level",
+      sub: "Professional players Mário Barroso has worked with on recovery and physical preparation.",
+      items: [
+        { media: "pro-gym", name: "Declan Rice", role: "Football" },
+        { media: "pro-maddison", name: "James Maddison", role: "Football" },
+        { media: "pro-maguire", name: "Harry Maguire", role: "Football" },
+        { media: "pro-portimao", name: "Portimonense", role: "" },
+      ],
+    },
     reviews: {
       title: "Patient reviews",
-      photoCaption: "Mário Barroso with athletes in the Fisio4you gym.",
       source: "Google review",
       all: "See all reviews on Google",
       placeholder: "[Google review to be added]",
@@ -334,6 +343,12 @@ export const en: Dict = {
       name: "Angela Brazona",
       role: "Founder and body therapist",
       focus: "Focuses on dermatofunctional care and women's health, supporting pregnancy and the postpartum period, and treating abdominal diastasis, scars, lymphatic drainage and lipoedema. Follows each case from the initial assessment to independence, with a plan reviewed throughout treatment. [[relevant training]]",
+    },
+    {
+      media: "team-ivan",
+      name: "Ivan Sebastião",
+      role: "Osteopath",
+      focus: "Holds a degree in Osteopathy, with a particular interest in sport and in supporting people with different needs and goals. Believes in an individualised approach, in which each person is assessed and followed according to their own characteristics, aiming to support recovery, better mobility and quality of life.",
     },
   ],
 

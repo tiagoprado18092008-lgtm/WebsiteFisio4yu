@@ -513,9 +513,18 @@ export const pt = {
       eyebrow: "Equipa",
       title: "Equipa clínica",
     },
+    pros: {
+      title: "A confiança de quem joga ao mais alto nível",
+      sub: "Jogadores profissionais que o Mário Barroso já acompanhou na recuperação e na preparação física.",
+      items: [
+        { media: "pro-gym", name: "Declan Rice", role: "Futebol" },
+        { media: "pro-maddison", name: "James Maddison", role: "Futebol" },
+        { media: "pro-maguire", name: "Harry Maguire", role: "Futebol" },
+        { media: "pro-portimao", name: "Portimonense", role: "" },
+      ],
+    },
     reviews: {
       title: "Avaliações de utentes",
-      photoCaption: "Mário Barroso com atletas no ginásio da Fisio4you.",
       source: "Avaliação no Google",
       all: "Ver todas as avaliações no Google",
       placeholder: "[Avaliação Google a inserir]",
@@ -555,6 +564,12 @@ export const pt = {
       name: "Angela Brazona",
       role: "Fundadora e terapeuta corporal",
       focus: "Dedica-se à área dermatofuncional e à saúde da mulher, com acompanhamento na gravidez e no pós-parto e intervenção em diástase abdominal, cicatrizes, drenagem linfática e lipedema. Acompanha cada caso da avaliação inicial à autonomia, com um plano revisto ao longo do tratamento. [[formação relevante]]",
+    },
+    {
+      media: "team-ivan",
+      name: "Ivan Sebastião",
+      role: "Osteopata",
+      focus: "Licenciado em Osteopatia, tem especial interesse na área do desporto e no acompanhamento de pessoas com diferentes necessidades e objetivos. Acredita numa abordagem individualizada, em que cada pessoa é avaliada e acompanhada de acordo com as suas características, procurando contribuir para a recuperação, melhoria da mobilidade e qualidade de vida.",
     },
   ],
 

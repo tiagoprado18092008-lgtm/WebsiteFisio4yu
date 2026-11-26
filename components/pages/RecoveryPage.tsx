@@ -7,7 +7,6 @@ import { waMessages } from "@/lib/whatsapp";
 import { CtaTriad } from "../CtaTriad";
 import { JsonLd } from "../JsonLd";
 import { Media } from "../Media";
-import { Breadcrumbs } from "../PageHero";
 import { RecoveryPlanner } from "../RecoveryPlanner";
 import { RevealOnScroll } from "../RevealOnScroll";
 import { VideoCard } from "../VideoCard";
@@ -39,12 +38,9 @@ export function RecoveryPage({ locale }: { locale: Locale }) {
       <RevealOnScroll />
 
       {/* Topo: o nome em cartaz, a frase e as técnicas em etiquetas; a foto da banheira de gelo ao lado. Sem botões. */}
-      <section className="bg-white pb-20 pt-6 md:pb-32 md:pt-10">
+      <section className="bg-white pb-20 pt-12 md:pb-32 md:pt-20">
         <div className="container-x">
-          <div className="svc-in">
-            <Breadcrumbs crumbs={crumbs} />
-          </div>
-          <div className="mt-10 grid gap-12 md:mt-12 md:gap-16 lg:grid-cols-12 lg:items-center lg:gap-x-12">
+          <div className="grid gap-12 md:gap-16 lg:grid-cols-12 lg:items-center lg:gap-x-12">
             <div className="svc-in lg:col-span-7" style={{ "--i": 1 } as React.CSSProperties}>
               <h1 className="t-poster">{r.name}</h1>
               <p className="mt-8 max-w-[36rem] text-lg leading-relaxed text-ink md:mt-10 md:text-xl">{r.lead}</p>

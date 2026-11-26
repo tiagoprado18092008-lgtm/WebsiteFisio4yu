@@ -131,6 +131,36 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {/* Atletas profissionais com o Mário: quatro fotos em retrato, desencontradas como numa página de revista (as pares
+          descem), com nome e modalidade por baixo. Em telemóvel duas colunas, nunca uma fila que sai do ecrã. */}
+      <section aria-labelledby="pros-title" className="bg-white pb-20 md:pb-28">
+        <div className="container-x">
+          <div className="grid gap-5 border-t border-line pt-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-end md:gap-12 md:pt-14">
+            <h2 id="pros-title" className="t-h2 max-w-2xl text-balance">
+              {h.pros.title}
+            </h2>
+            <p className="t-lead max-w-md md:justify-self-end">{h.pros.sub}</p>
+          </div>
+          <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:mt-16 lg:grid-cols-4 lg:gap-x-6">
+            {h.pros.items.map((p, i) => (
+              <li key={p.media} className={i % 2 === 1 ? "mt-10 lg:mt-20" : undefined}>
+                <figure className="group">
+                  <div className="card-photo relative aspect-[4/5] overflow-hidden rounded-[22px] bg-mist shadow-[0_24px_50px_-30px_rgba(14,76,87,.55)]">
+                    <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                      <Media id={p.media} locale={locale} cover sizes="(min-width: 1024px) 24vw, 48vw" />
+                    </div>
+                  </div>
+                  <figcaption className="mt-4 flex flex-col-reverse gap-1 border-t sm:flex-row sm:items-baseline sm:justify-between sm:gap-3 border-line pt-3">
+                    <span className="font-display text-lg leading-tight tracking-tight text-ink md:text-xl">{p.name}</span>
+                    {p.role && <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-teal-strong">{p.role}</span>}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Os dois serviços */}
       <Section tone="light" id="servicos" labelledBy="servicos-title" className="pt-0 md:pt-4">
         <SectionTitle title={h.featured.title} intro={h.featured.intro} id="servicos-title" />
@@ -201,7 +231,6 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <div className="card-photo relative aspect-[4/5] overflow-hidden rounded-[22px] shadow-[0_24px_50px_-28px_rgba(6,40,46,.6)]">
                     <Media id="athletes" locale={locale} cover sizes="(min-width: 1024px) 22vw, 48vw" />
                   </div>
-                  <figcaption className="mt-3 text-sm">{h.reviews.photoCaption}</figcaption>
                 </figure>
                 <VideoCard
                   video={clientVideo}
