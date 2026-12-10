@@ -14,7 +14,7 @@ type Props = {
   cover?: boolean;
   sizes?: string;
   priority?: boolean;
-  /** Qualidade da compressão (75 por omissão; os valores permitidos estão em next.config.ts `images.qualities`). */
+  /** Qualidade da compressão (90 por omissão, para as fotos saírem com o máximo de detalhe; os valores permitidos estão em next.config.ts `images.qualities`). */
   quality?: number;
   compact?: boolean;
   /** "corner": placeholder discreto com etiqueta no canto (para fundos com texto por cima). */
@@ -36,7 +36,7 @@ export function Media({ id, locale, className, cover, sizes = "(min-width: 1024p
     inner = <VideoPlayer src={item.src} poster={item.poster} alt={alt} className="absolute inset-0 size-full object-cover" />;
   } else {
     // `--media-pos` (definida num contentor pai) troca o ponto de foco num tamanho de ecrã específico.
-    inner = <Image src={item.src} alt={alt} fill sizes={sizes} priority={priority} quality={quality} className="object-cover" style={item.position ? { objectPosition: `var(--media-pos, ${item.position})` } : undefined} />;
+    inner = <Image src={item.src} alt={alt} fill sizes={sizes} priority={priority} quality={quality ?? 90} className="object-cover" style={item.position ? { objectPosition: `var(--media-pos, ${item.position})` } : undefined} />;
   }
 
   return (
