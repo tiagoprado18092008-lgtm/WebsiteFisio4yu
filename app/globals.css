@@ -353,7 +353,8 @@ body:has(.menu-open) .mobile-bar { opacity: 0; }
   to { transform: none; }
 }
 .marquee { overflow: hidden; }
-.marquee-track { animation: marquee-right var(--marquee-duration, 90s) linear infinite; }
+/* will-change + backface: a faixa fica numa camada própria, desenhada uma vez à resolução certa (sem isto as fotos ficavam desfocadas a deslizar) */
+.marquee-track { animation: marquee-right var(--marquee-duration, 90s) linear infinite; will-change: transform; backface-visibility: hidden; }
 .marquee[data-paused="true"] .marquee-track { animation-play-state: paused; }
 @media (hover: hover) {
   .marquee:hover .marquee-track { animation-play-state: paused; }

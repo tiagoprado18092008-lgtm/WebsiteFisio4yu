@@ -192,7 +192,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <PhotoStrip
           photos={photoStrip.map((id) => ({
             id,
-            node: <Media id={id} locale={locale} cover sizes="(min-width: 1790px) 340px, (min-width: 1053px) 19vw, 200px" />,
+            node: <Media id={id} locale={locale} cover sizes="(min-width: 1790px) 680px, (min-width: 1053px) 38vw, 400px" />,
           }))}
           labels={h.photoStrip}
         />
